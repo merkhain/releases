@@ -2,32 +2,26 @@
 
 Durable, private memory for coding agents. Merkhain captures coding sessions,
 turns useful findings into project memories, and recalls them in future sessions.
-Supports **Claude Code, Codex, OpenCode, and pi** on macOS, Linux, and Windows
+Supports **Claude Code, Codex, OpenCode, and pi** on macOS and Linux
 (Intel/AMD 64-bit and ARM64).
 
 ## Download and install
 
 Download the early beta from [Releases](https://github.com/merkhain/releases/releases).
-Choose `darwin` for macOS, `linux`, or `windows`, and `arm64` for Apple Silicon
+Choose `darwin` for macOS or `linux` for Linux, and `arm64` for Apple Silicon
 or other ARM computers, or `amd64` for Intel/AMD. Download `SHA256SUMS` alongside
 your archive and verify its SHA-256 digest before extracting it. Unix archives
-contain a directory; Windows ZIPs contain `merkhain.exe` at the root. Put the
-binary on your PATH. Linux users can also install the `.deb` or `.rpm` package.
+contain a directory. Put the binary on your PATH. Linux users can also install the `.deb` or `.rpm` package.
 
-Once the first release is published, package-manager installation is:
+Install with Homebrew:
 
 ```sh
 brew install merkhain/tap/merkhain
 ```
 
-```powershell
-scoop bucket add merkhain https://github.com/merkhain/scoop-bucket
-scoop install merkhain/merkhain
-```
-
 Run `merkhain version` to check the installed version.
 [Detailed installation and service instructions](https://merkhain.com/docs/install).
-WinGet registry submission and public relay binaries are not part of this beta.
+Windows, Scoop, WinGet, and public relay binaries are deferred beyond this beta.
 
 ## First setup
 
@@ -49,7 +43,7 @@ project's memories. Personal sync and team sharing are optional.
 
 ## Early beta limitations and support
 
-These binaries are **unsigned and not notarized**. macOS and Windows may show
+These binaries are **unsigned and not notarized**. macOS may show
 security warnings. Verify downloads and follow the installation guide before
 allowing execution. SHA-256 checksums detect corruption; they are not signatures.
 Back up important data before upgrades. The software is proprietary.

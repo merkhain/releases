@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a problem with Merkhain
+body:
+  - type: markdown
+    attributes:
+      value: Do not include secrets, raw sessions, memory content, or private paths. Report vulnerabilities privately via Security advisories.
+  - type: input
+    id: version
+    attributes:
+      label: Merkhain version
+      description: Output of merkhain version
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: OS and architecture
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Reproduction steps and expected versus actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostics
+      description: Remove credentials, keys, session text, memory content, and private paths.

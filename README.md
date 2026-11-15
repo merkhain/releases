@@ -2,16 +2,17 @@
 
 Durable, private memory for coding agents. Merkhain captures coding sessions,
 turns useful findings into project memories, and recalls them in future sessions.
-Supports **Claude Code, Codex, OpenCode, and pi** on macOS and Linux
+Supports **Claude Code, Codex, OpenCode, and pi** on macOS, Linux and Windows
 (Intel/AMD 64-bit and ARM64).
 
 ## Download and install
 
 Download the early beta from [Releases](https://github.com/merkhain/releases/releases).
-Choose `darwin` for macOS or `linux` for Linux, and `arm64` for Apple Silicon
-or other ARM computers, or `amd64` for Intel/AMD. Download `SHA256SUMS` alongside
-your archive and verify its SHA-256 digest before extracting it. Unix archives
-contain a directory. Put the binary on your PATH. Linux users can also install the `.deb` or `.rpm` package.
+Choose `darwin` for macOS, `linux` for Linux or `windows` for Windows, and
+`arm64` for Apple Silicon or other ARM computers, or `amd64` for Intel/AMD.
+Download `SHA256SUMS` alongside your archive and verify its SHA-256 digest
+before extracting it. Unix archives contain a directory; Windows ZIPs have
+`merkhain.exe` at the top. Put the binary on your PATH. Linux users can also install the `.deb` or `.rpm` package.
 
 Install with Homebrew:
 
@@ -19,9 +20,16 @@ Install with Homebrew:
 brew install merkhain/tap/merkhain
 ```
 
+Install with Scoop on Windows:
+
+```powershell
+scoop bucket add merkhain https://github.com/merkhain/scoop-bucket
+scoop install merkhain/merkhain
+```
+
 Run `merkhain version` to check the installed version.
 [Detailed installation and service instructions](https://merkhain.com/docs/install).
-Windows, Scoop, WinGet, and public relay binaries are deferred beyond this beta.
+WinGet and public relay binaries are deferred beyond this beta.
 
 ## First setup
 

@@ -7,7 +7,7 @@ Supports **Claude Code, Codex, OpenCode, and pi** on macOS, Linux and Windows
 
 ## Download and install
 
-Download the early beta from [Releases](https://github.com/merkhain/releases/releases).
+Download the client from the [latest release](https://github.com/merkhain/releases/releases/latest).
 Choose `darwin` for macOS, `linux` for Linux or `windows` for Windows, and
 `arm64` for Apple Silicon or other ARM computers, or `amd64` for Intel/AMD.
 Download `SHA256SUMS` alongside your archive and verify its SHA-256 digest
@@ -17,7 +17,7 @@ before extracting it. Unix archives contain a directory; Windows ZIPs have
 Install with Homebrew:
 
 ```sh
-brew install merkhain/tap/merkhain
+brew install merkhain/tap/merkhain && merkhain setup
 ```
 
 Install with Scoop on Windows:
@@ -27,29 +27,25 @@ scoop bucket add merkhain https://github.com/merkhain/scoop-bucket
 scoop install merkhain/merkhain
 ```
 
+Or with WinGet on Windows, from Merkhain's own source. Add the source once, in
+a terminal run as administrator, then install from it:
+
+```powershell
+winget source add --name merkhain --arg https://merkhain.com/winget --type Microsoft.Rest
+winget install Merkhain.Merkhain --source merkhain
+```
+
 Run `merkhain version` to check the installed version.
 [Detailed installation and service instructions](https://merkhain.com/docs/install).
-WinGet and public relay binaries are deferred beyond this beta.
+For the separate relay distribution, see [self-hosting](https://merkhain.com/self-hosting).
 
 ## First setup
 
-Run `merkhain serve local`, then run `merkhain ui` in another terminal to open
-My Memory. In **Settings → Memory & recall → Creating memories**, choose a
-memory creation provider and model, review changes, and save. You can use an
-existing Claude Code or Codex login, or a compatible local model endpoint.
-Provider usage and charges are separate; the selected provider receives captured
-session content. No automatic memories are created until a provider is selected.
+Run `merkhain setup` to start the per-user service and open My Memory. Review the provider, model, agent connections, saved memory stores and recent sessions. Select **Apply setup** to save your choices. The provider receives the selected sessions and may charge for usage.
 
-In **Settings → Agent integrations**, connect your agent and follow the restart
-and trust instructions. Start a fresh coding session, then check Status and your
-project's memories. Personal sync and team sharing are optional.
+If you received a team invitation, open **Join the team** on the computer you want to connect. Sign in and finish setup in that tab, preview the team and confirm **Join team**. You choose which projects to share after joining.
 
-- [First useful memory walkthrough](https://merkhain.com/docs/quickstart)
-- [Public documentation](https://merkhain.com/docs/)
-- [Privacy and security boundaries](https://merkhain.com/docs/security)
-- [Provider configuration](https://merkhain.com/docs/providers)
-
-## Early beta limitations and support
+## Verify downloads and get support
 
 These binaries are **unsigned and not notarized**. macOS may show
 security warnings. Verify downloads and follow the installation guide before

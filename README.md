@@ -10,8 +10,7 @@ Supports **Claude Code, Codex, OpenCode, and pi** on macOS, Linux and Windows
 Download the client from the [latest release](https://github.com/merkhain/releases/releases/latest).
 Choose `darwin` for macOS, `linux` for Linux or `windows` for Windows, and
 `arm64` for Apple Silicon or other ARM computers, or `amd64` for Intel/AMD.
-Download `SHA256SUMS` alongside your archive and verify its SHA-256 digest
-before extracting it. Unix archives contain a directory; Windows ZIPs have
+[Verify your archive](#verify-downloads-and-get-support) before extracting it. Unix archives contain a directory; Windows ZIPs have
 `merkhain.exe` at the top. Put the binary on your PATH. Linux users can also install the `.deb` or `.rpm` package.
 
 Install with Homebrew:
@@ -47,10 +46,44 @@ If you received a team invitation, open **Join the team** on the computer you wa
 
 ## Verify downloads and get support
 
-These binaries are **unsigned and not notarized**. macOS may show
+These binaries are not code-signed and not notarized. macOS may show
 security warnings. Verify downloads and follow the installation guide before
-allowing execution. SHA-256 checksums detect corruption; they are not signatures.
-Back up important data before upgrades. The software is proprietary.
+allowing execution. Back up important data before upgrades. The software is
+proprietary.
+
+Releases up to v0.0.11 have no signature. Compare the SHA-256 digest of your
+archive with its entry in `SHA256SUMS` of the same release. A checksum detects
+a damaged download. It does not prove who published the file.
+
+From v0.0.12, each release has `SHA512SUMS` and `SHA512SUMS.mldsa87.sig`.
+`SHA512SUMS` lists the SHA-512 digest of every file of the release and of
+`SHA256SUMS`. The `.sig` file is its ML-DSA-87 signature in base64.
+`SHA256SUMS` remains for Homebrew, Scoop and WinGet, and the signed list covers
+it. The release public key is `release.pub` in this repository and at
+<https://merkhain.com/release.pub>. Its SHA-384 fingerprint is in this
+repository and on <https://merkhain.com/download>. Get the key from one of
+these places and compare the fingerprint with the other before you rely on it.
+
+```text
+02809df06d66e72c360a792d8f23df0bf142049b2d8bfcf343134714a0ff10f9d16b0ab5ddd8e380a5e1578d4754fae3
+```
+
+Verify with OpenSSL 3.5 or later:
+
+```sh
+openssl pkey -pubin -in release.pub -outform DER | openssl dgst -sha384
+openssl base64 -d -A -in SHA512SUMS.mldsa87.sig -out SHA512SUMS.sig.bin
+openssl pkeyutl -verify -pubin -inkey release.pub -rawin -in SHA512SUMS -sigfile SHA512SUMS.sig.bin
+f=merkhain_<ver>_<os>_<arch>.tar.gz
+awk -v f="$f" '$2 == f' SHA512SUMS > "$f.sha512"
+test -s "$f.sha512" && shasum -a 512 -c "$f.sha512"
+```
+
+Set `f` to the name of your archive as it appears in `SHA512SUMS`. The last
+command fails when the list has no line for that name or the file is missing.
+On Linux, use `sha512sum` in place of `shasum -a 512`. The
+[installation guide](https://merkhain.com/docs/install#verify-a-download) has
+the steps for each platform.
 
 Report bugs or request features in [Issues](https://github.com/merkhain/releases/issues).
 Include your version, OS/architecture, reproduction steps, and sanitized
